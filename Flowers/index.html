@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Photo Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .overlay h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .overlay p {
+            color: #f0f0f0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Flower Gallery 🌸</h1>
+            <p class="subtitle">A beautiful collection of nature's finest blooms</p>
+        </header>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&h=400&fit=crop" alt="Pink Flowers">
+                <div class="overlay">
+                    <h3>Cherry Blossoms</h3>
+                    <p>Delicate pink petals in spring</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1460533893735-45cea2212645?w=600&h=400&fit=crop" alt="Sunflower">
+                <div class="overlay">
+                    <h3>Sunflower</h3>
+                    <p>Bright yellow beauty</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?w=600&h=400&fit=crop" alt="Red Rose">
+                <div class="overlay">
+                    <h3>Red Rose</h3>
+                    <p>Classic symbol of love</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=600&h=400&fit=crop" alt="Tulips">
+                <div class="overlay">
+                    <h3>Tulips</h3>
+                    <p>Colorful spring flowers</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1469259943454-aa100abba749?w=600&h=400&fit=crop" alt="Lavender">
+                <div class="overlay">
+                    <h3>Lavender</h3>
+                    <p>Fragrant purple blooms</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502472584811-0a2f2feb8968?w=600&h=400&fit=crop" alt="Lotus">
+                <div class="overlay">
+                    <h3>Lotus Flower</h3>
+                    <p>Symbol of purity</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1463852247062-1bbca38f7805?w=600&h=400&fit=crop" alt="Wildflowers">
+                <div class="overlay">
+                    <h3>Wildflowers</h3>
+                    <p>Nature's free spirit</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&h=400&fit=crop" alt="Orchid">
+                <div class="overlay">
+                    <h3>Orchid</h3>
+                    <p>Exotic elegance</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=600&h=400&fit=crop" alt="Daisies">
+                <div class="overlay">
+                    <h3>Daisies</h3>
+                    <p>Simple and cheerful</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
